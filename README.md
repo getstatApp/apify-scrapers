@@ -19,7 +19,7 @@ Nine small scrapers published as [Apify Actors](https://apify.com/andreis). Plai
 Rules all of them follow:
 
 - robots.txt is requested first; disallowed paths are skipped.
-- A 403, 429 or challenge page stops the run and marks it FAILED. No workarounds.
+- 429 or 503: up to 3 retries with a pause (2, 5 and 12 s, or Retry-After up to 120 s); if all 3 fail, the run stops and is marked FAILED. 401, 403, a captcha or a block page: the run stops at once and is marked FAILED. No workarounds.
 - A field the page does not show is `null`, never an empty string.
 - Pay per result, from $0.80 to $2.40 per 1,000 records.
 
